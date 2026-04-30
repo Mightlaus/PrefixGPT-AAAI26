@@ -1,0 +1,46 @@
+# Default configuration for PrefixGPT
+# This provides a good starting point for most experiments
+
+model:
+  nbit: 48  # Maximum supported bit-width for the model; should be at least rl.nbit
+  d_model: 256 # Model dimension for embeddings and hidden states
+  dropout: 0.1 # Dropout rate
+  max_input_len: 512  # Maximum supported input/generated sequence length, typically larger than nbit * 8
+  shared_decoder_layers: 4 # Number of shared decoder layers
+  shared_decoder_heads: 8 # Number of attention heads in shared decoder layers
+  x_head_layers: 1 # Number of layers to process x(row) coordinates
+  x_head_heads: 4 # Number of attention heads in x_head_layers
+  y_head_layers: 2 # Number of layers to process y(column) coordinates
+  y_head_heads: 4 # Number of attention heads in y_head_layers
+
+pretrain:
+  num_epochs: 1  # Number of pretraining epochs
+  batch_size: 512  # Batch size for pretraining
+  workers_per_dataloader: 4  # Number of workers per dataloader; should not exceed available CPU cores
+  learning_rate: 1.0e-4  # Learning rate for pretraining
+  weight_decay: 1.0e-5  # Weight decay for optimizer
+  fp16: true  # Enable mixed precision training, if your hardware supports it
+  pad_token: [ 0, 0 ]  # Padding coordinates for sequences, remain the same as RL
+  eval_interval: 1 # Decoding-based legal-rate evaluation interval (in epochs) during pretraining; set 0 to disable
+
+rl:
+  nbit: 48  # Bit-width for RL design exploration; should not exceed model.nbit
+  num_steps: 200  # Number of RL training steps
+  batch_size: 256  # Each RL step samples this many designs
+  rollout_temp: 0.8  # Temperature for sampling designs, lower is more greedy
+  learning_rate: 1.0e-4  # Learning rate for RL policy update
+  fp16: true  # Enable mixed precision training, if your hardware supports it
+  ppo_clip: 0.2  # PPO clipping parameter
+  pad_token: [ 0, 0 ]  # Padding coordinates for sequences, remain the same as pretrain
+  kl_weight: 0  # Weight for KL penalty, the higher, the more conservative
+  lr_schedule: cosine  # Learning-rate schedule: "cosine" or "constant"
+  lr_min: 1.0e-5       # Lower bound for learning rate during RL
+  retrieve_max_size: 50  # Maximum number of retrieved best designs, set 0 to disable best-retrieval strategy
+  synthesize: True  # Whether to synthesize the generated designs for reward
+  retrieve_levels: [ 6, 7, 8, 9, 10 ]  # Target retrieval levels used when synthesize is false
+  initializations: [ "Sklansky" ]  # Optional seeds from "BrentKung", "KoggeStone", "Sklansky"; leave empty for random initialization
+  min_effective_batch_size: 256  # Minimum number of fresh rollout samples required for one RL update
+  max_rollout_retries: 5  # Number of warmer retry rollouts after the base-temperature attempt that fails to collect enough effective samples
+  tail_cut: 1.0e-3  # Probability tail cut for rollout, should not be too large
+
+seed: 42
