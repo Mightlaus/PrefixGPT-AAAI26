@@ -32,7 +32,7 @@ rl:
   fp16: true  # Enable mixed precision training, if your hardware supports it
   ppo_clip: 0.2  # PPO clipping parameter
   pad_token: [ 0, 0 ]  # Padding coordinates for sequences, remain the same as pretrain
-  kl_weight: 0  # Weight for KL penalty, the higher, the more conservative
+  kl_weight: 1.0e-3  # Weight for KL penalty, the higher, the more conservative
   lr_schedule: cosine  # Learning-rate schedule: "cosine" or "constant"
   lr_min: 1.0e-5       # Lower bound for learning rate during RL
   retrieve_max_size: 50  # Maximum number of retrieved best designs, set 0 to disable best-retrieval strategy
