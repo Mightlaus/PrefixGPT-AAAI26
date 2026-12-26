@@ -85,7 +85,7 @@ class GRPOLoss(nn.Module):
         # Reshape advantages for proper broadcasting
         advantages_expanded = advantages.unsqueeze(-1).unsqueeze(-1)
 
-        # Update adaptive KL weight for policy updating
+        # Use the fixed KL weight from the configuration
         if kl_weight is None:
             kl_weight = self.default_kl_weight
 

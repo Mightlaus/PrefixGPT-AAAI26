@@ -91,7 +91,7 @@ def legal_mask(
     bs, slen = seq_x.shape
     row_indices = torch.arange(bs, device=device)
 
-    # If the previous y is 0, the next token must advance to (previous x + 1, 0).
+    # After (x, 0), the next row starts on the diagonal at (x + 1, x + 1), unless x is the last row.
     cond1 = (seq_y[row_indices, seq_len - 1] == 0).unsqueeze(-1).expand(-1, max_n + 1)
     cond1_mask_x = torch.ones([bs, max_n + 1], dtype=torch.bool, device=device)
     cond1_mask_x[row_indices, seq_x[row_indices, seq_len - 1] + 1] = False
