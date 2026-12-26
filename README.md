@@ -3,6 +3,14 @@
 > PrefixGPT uses a generative pre-trained Transformer (GPT) to directly generate optimized prefix adders from scratch.
 
 
+>**How to Cite**
+>
+> Ding, R., Ning, X., Schlichtmann, U., & Qian, W. (2026). PrefixGPT: Prefix Adder Optimization by a Generative Pre-trained Transformer. Proceedings of the AAAI Conference on Artificial Intelligence, 40(25), 20808-20815. https://doi.org/10.1609/aaai.v40i25.39220
+
+For a correction to the discussion of Fig. 4, please see [here](./fig4_correction/).
+
+---
+
 This repo provides:
 
 - a configurable pre-training loop for supervised prefix modeling,
@@ -218,8 +226,3 @@ area, level, delay, ADP) and tracks advantage summaries for each step.
 
 If you want to test post-training without supervised pre-training, set
 `--pretrained-model-dir` to `resources/pretrained_model/bit48_random_init` to use the randomly initialized model and set `kl_weight` to `0`.
-
----
->**How to Cite**
->
-> Ding, R., Ning, X., Schlichtmann, U., & Qian, W. (2026). PrefixGPT: Prefix Adder Optimization by a Generative Pre-trained Transformer. Proceedings of the AAAI Conference on Artificial Intelligence, 40(25), 20808-20815. https://doi.org/10.1609/aaai.v40i25.39220
